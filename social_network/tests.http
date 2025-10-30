@@ -1,0 +1,42 @@
+### Список постов (публичный)
+GET http://127.0.0.1:8000/api/posts/ HTTP/1.1
+
+###
+
+### Детали поста (публичный)
+GET http://127.0.0.1:8000/api/posts/1/ HTTP/1.1
+
+###
+
+### Создать пост (json, авторизуйся Basic auth)
+# Замените BASE64_USER на base64("username:password") вашего пользователя
+POST http://127.0.0.1:8000/api/posts/ HTTP/1.1
+Authorization: Basic BASE64_USER
+Content-Type: application/json
+
+{
+  "text": "Тестовый пост через REST Client"
+}
+
+###
+
+### Добавить комментарий
+POST http://127.0.0.1:8000/api/comments/ HTTP/1.1
+Authorization: Basic BASE64_USER
+Content-Type: application/json
+
+{
+  "post": 1,
+  "text": "Пиши ещё!"
+}
+
+###
+
+### Добавить лайк
+POST http://127.0.0.1:8000/api/likes/ HTTP/1.1
+Authorization: Basic BASE64_USER
+Content-Type: application/json
+
+{
+  "post": 1
+}
